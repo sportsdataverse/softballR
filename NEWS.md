@@ -1,5 +1,14 @@
 # softballR (development version)
 
+* `ncaa_softball_pbp()` reads the page stats.ncaa.org serves now and keeps every
+  entry on it. It used to drop steals, runs and advances listed on their own
+  row, and it labeled the away team's half of each inning "bottom"; that half is
+  now "top", in `top_bottom` and in `play_id`. Substitutions are now included.
+  The row number in `play_id` counts the added entries, so the same id
+  can be a different play in the published 2021 to 2023 files: do not join on it.
+* `load_ncaa_softball_pbp()` documents the known faults of the published 2021 to
+  2023 files.
+
 * `load_ncaa_softball_groups()`, `load_ncaa_softball_group_seasons()`,
   `load_ncaa_softball_group_aliases()` and
   `load_ncaa_softball_team_group_seasons()` — season-by-season division and
