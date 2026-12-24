@@ -4,6 +4,16 @@
 #'   softballR-data release starts in 2021 (D1, D2 and D3); any season up to the
 #'   current calendar year is accepted and a season that has not been published
 #'   yet returns a `try-error` from the download.
+#'
+#'   Known faults in the published 2021 to 2023 files, all from an earlier
+#'   version of the scraper:
+#'   * `top_bottom` is the wrong way round: plays marked "bottom" are the away
+#'     team's, played in the top of the inning. The half inside `play_id` is
+#'     wrong the same way.
+#'   * Entries with only a steal, a run or an advance are mostly missing, so
+#'     runs and bases do not add up play by play.
+#'   * 10,361 rows of the 2021 D1 file are repeated. `dplyr::distinct()` drops
+#'     them.
 #' @param season YYYY
 #' @param division D1, D2, or D3
 #'

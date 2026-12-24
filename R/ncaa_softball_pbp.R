@@ -1,102 +1,76 @@
-#' Get NCAA play-by-play data for an entire season
+#' Get NCAA play-by-play data for a game
 #'
-#' @param game_id NCAA Game ID
-#' @description only has D1 data for now
+#' @param game_id NCAA contest ID, as in `stats.ncaa.org/contests/{game_id}`
+#' @description Reads the play-by-play page of one game on stats.ncaa.org. Every
+#'   entry on the page is kept, in page order: plate appearances, steals, runs
+#'   and advances on their own row, and substitutions.
 #'
-#' @return dataframe of every play from team's season
+#' @return A tibble with one row per page entry:
+#'
+#'  |col_name       |types     |description                                                            |
+#'  |:--------------|:---------|:----------------------------------------------------------------------|
+#'  |team           |character |Team at bat.                                                           |
+#'  |away_team_runs |character |Away team's runs on the page's running score.                          |
+#'  |opponent       |character |Team in the field.                                                     |
+#'  |home_team_runs |character |Home team's runs on the page's running score.                          |
+#'  |inning         |integer   |Inning number.                                                         |
+#'  |top_bottom     |character |Half of the inning: "top" when the away team bats, otherwise "bottom". |
+#'  |events         |character |Text of the entry.                                                     |
+#'  |game_id        |numeric   |The `game_id` passed in.                                               |
+#'  |play_id        |character |`game_id`, inning, half (0 top, 1 bottom) and row, joined with "_".    |
+#'
 #' @importFrom glue glue
-#' @importFrom stringr str_detect str_split
 #' @importFrom rvest read_html html_table
-#' @importFrom dplyr filter pull rename select mutate arrange
-#' @importFrom tidyr separate
-#' @importFrom magrittr %>%
 #' @export
 #'
 #' @examples
 #' try(ncaa_softball_pbp(2377327))
 ncaa_softball_pbp <- function(game_id){
 
-  options(warn = -1)
-
-  box_raw <- glue::glue("https://stats.ncaa.org/contests/{game_id}/box_score") %>%
-    readLines()
-
-  pbp_id <- sub('.*/(\\d+).*', '\\1', box_raw[grep("Play by Play", box_raw)[1]])
-
-  possible_events <- c("struck out swinging",
-                       "struck out looking",
-                       "grounded out",
-                       "flied out",
-                       "infield fly",
-                       "hit into double play",
-                       "lined out",
-                       "out",
-                       "reached on a fielder's choice",
-                       "reached on an error",
-                       "reached on a throwing error",
-                       "reached on a fielding error",
-                       "lined into double play",
-                       "grounded into double play",
-                       "hit by pitch",
-                       "walked",
-                       "intentionally walked",
-                       "fouled out",
-                       "fouled into double play",
-                       "popped up",
-                       "singled",
-                       "doubled",
-                       "tripled",
-                       "homered")
-
-  raw <- glue::glue("https://stats.ncaa.org/game/play_by_play/{pbp_id}") %>%
+  tables <- glue::glue("https://stats.ncaa.org/contests/{game_id}/play_by_play") %>%
     rvest::read_html() %>%
     rvest::html_table()
 
-  upd <- raw[(5:length(raw))][c(F,T)]
-
-  df <- do.call(rbind, upd)
-
-  names(df) <- df[1,]
-
-  team_name <- df[1,1] %>% as.character()
-  team_col <- 1
-
-  opponent_name <- df[1,3] %>% as.character()
-  opponent_col <- 3
-
-  filtered <- df %>%
-    dplyr::rename(team = team_col, opponent = opponent_col) %>%
-    tidyr::separate(Score, c("away_team_runs", "home_team_runs"), sep = "-") %>%
-    dplyr::select(team, away_team_runs, opponent, home_team_runs) %>%
-    dplyr::mutate(new_inning = team == team_name,
-                  inning = cumsum(new_inning)) %>%
-    dplyr::filter(stringr::str_detect(team, paste(possible_events, collapse = "|")) |
-                    stringr::str_detect(opponent, paste(possible_events, collapse = "|")) |
-                    stringr::str_detect(team, "\\(|R:") |
-                    stringr::str_detect(opponent, "\\(|R:")) %>%
-    dplyr::select(-new_inning)
-
-  away_team <- ifelse(filtered$team[1] != "", team_col, opponent_col)
-  top_bottom <- as.character(ifelse(!filtered[away_team] == "", "bottom", "top"))
-
-  filtered <- filtered  %>%
-    dplyr::mutate(top_bottom = top_bottom,
-                  events = ifelse(team == "", opponent, team),
-                  team = ifelse(team == "", opponent_name, team_name),
-                  opponent = ifelse(opponent == "", opponent_name, team_name)) %>%
-    dplyr::filter(!stringr::str_detect(events, "H: "))
-
-  # Play ID Format: game_id, inning, top/bottom (top = 0, bottom = 1), play #
-
-  pbp <- filtered %>%
-    dplyr::mutate(top_bottom = top_bottom,
-                  game_id = game_id) %>%
-    dplyr::group_by(inning, top_bottom) %>%
-    dplyr::mutate(play_id = paste0(game_id, "_", inning, "_", as.numeric(top_bottom == "bottom"), "_", dplyr::row_number())) %>%
-    dplyr::ungroup() %>%
-    dplyr::filter(away_team_runs != "Score")
-
-  return(pbp)
+  .parse_ncaa_softball_pbp(tables, game_id)
 
 }
 
+# The page has one table per inning: away team, "Score" (away-home), home team.
+.parse_ncaa_softball_pbp <- function(tables, game_id){
+
+  innings <- Filter(function(x) ncol(x) == 3 && identical(names(x)[2], "Score"), tables)
+
+  if(length(innings) == 0) stop("No play-by-play found for game ", game_id)
+
+  teams <- names(innings[[1]])[c(1, 3)]
+
+  plays <- lapply(seq_along(innings), function(i){
+
+    away <- innings[[i]][[1]]
+    home <- innings[[i]][[3]]
+
+    # Only the inning's "R: 0, H: 0, E: 0, LOB: 0" line has text on both sides
+    keep <- xor(away != "", home != "")
+    top <- away[keep] != ""
+    score <- strsplit(innings[[i]][[2]][keep], "-", fixed = TRUE)
+
+    dplyr::tibble(team = ifelse(top, teams[1], teams[2]),
+                  away_team_runs = vapply(score, `[`, character(1), 1),
+                  opponent = ifelse(top, teams[2], teams[1]),
+                  home_team_runs = vapply(score, `[`, character(1), 2),
+                  inning = rep(i, sum(keep)),
+                  top_bottom = ifelse(top, "top", "bottom"),
+                  events = ifelse(top, away[keep], home[keep]),
+                  row = ifelse(top, cumsum(top), cumsum(!top)))
+
+  })
+
+  pbp <- dplyr::bind_rows(plays)
+
+  pbp$game_id <- rep(game_id, nrow(pbp))
+  pbp$play_id <- paste(game_id, pbp$inning, as.numeric(pbp$top_bottom == "bottom"), pbp$row, sep = "_")
+  pbp$row <- NULL
+
+  pbp
+
+}

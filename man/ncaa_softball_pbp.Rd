@@ -2,18 +2,31 @@
 % Please edit documentation in R/ncaa_softball_pbp.R
 \name{ncaa_softball_pbp}
 \alias{ncaa_softball_pbp}
-\title{Get NCAA play-by-play data for an entire season}
+\title{Get NCAA play-by-play data for a game}
 \usage{
 ncaa_softball_pbp(game_id)
 }
 \arguments{
-\item{game_id}{NCAA Game ID}
+\item{game_id}{NCAA contest ID, as in \code{stats.ncaa.org/contests/{game_id}}}
 }
 \value{
-dataframe of every play from team's season
+A tibble with one row per page entry:\tabular{lll}{
+   col_name \tab types \tab description \cr
+   team \tab character \tab Team at bat. \cr
+   away_team_runs \tab character \tab Away team's runs on the page's running score. \cr
+   opponent \tab character \tab Team in the field. \cr
+   home_team_runs \tab character \tab Home team's runs on the page's running score. \cr
+   inning \tab integer \tab Inning number. \cr
+   top_bottom \tab character \tab Half of the inning: "top" when the away team bats, otherwise "bottom". \cr
+   events \tab character \tab Text of the entry. \cr
+   game_id \tab numeric \tab The \code{game_id} passed in. \cr
+   play_id \tab character \tab \code{game_id}, inning, half (0 top, 1 bottom) and row, joined with "_". \cr
+}
 }
 \description{
-only has D1 data for now
+Reads the play-by-play page of one game on stats.ncaa.org. Every
+entry on the page is kept, in page order: plate appearances, steals, runs
+and advances on their own row, and substitutions.
 }
 \examples{
 try(ncaa_softball_pbp(2377327))

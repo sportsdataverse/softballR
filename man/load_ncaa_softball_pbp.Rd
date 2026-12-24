@@ -19,6 +19,18 @@ Play-by-play for every game of an NCAA season. The
 softballR-data release starts in 2021 (D1, D2 and D3); any season up to the
 current calendar year is accepted and a season that has not been published
 yet returns a \code{try-error} from the download.
+
+Known faults in the published 2021 to 2023 files, all from an earlier
+version of the scraper:
+\itemize{
+\item \code{top_bottom} is the wrong way round: plays marked "bottom" are the away
+team's, played in the top of the inning. The half inside \code{play_id} is
+wrong the same way.
+\item Entries with only a steal, a run or an advance are mostly missing, so
+runs and bases do not add up play by play.
+\item 10,361 rows of the 2021 D1 file are repeated. \code{dplyr::distinct()} drops
+them.
+}
 }
 \examples{
 try(load_ncaa_softball_pbp(2024))
