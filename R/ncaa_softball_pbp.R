@@ -46,13 +46,15 @@ ncaa_softball_pbp <- function(game_id){
 
   plays <- lapply(seq_along(innings), function(i){
 
-    away <- innings[[i]][[1]]
-    home <- innings[[i]][[3]]
+    # html_table() reads an empty column as logical NA
+    inning <- lapply(innings[[i]], function(x) ifelse(is.na(x), "", as.character(x)))
+    away <- inning[[1]]
+    home <- inning[[3]]
 
     # Only the inning's "R: 0, H: 0, E: 0, LOB: 0" line has text on both sides
     keep <- xor(away != "", home != "")
     top <- away[keep] != ""
-    score <- strsplit(innings[[i]][[2]][keep], "-", fixed = TRUE)
+    score <- strsplit(inning[[2]][keep], "-", fixed = TRUE)
 
     dplyr::tibble(team = ifelse(top, teams[1], teams[2]),
                   away_team_runs = vapply(score, `[`, character(1), 1),

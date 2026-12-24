@@ -39,6 +39,26 @@ test_that("the away team bats in the top half and only then scores", {
   expect_equal(unique(x$top_bottom[-1][home > 0]), "bottom")
 })
 
+test_that("a bottom-half row is complete", {
+  skip_on_cran()
+  x <- .parse_ncaa_softball_pbp(page(), 1855202)
+
+  expect_equal(as.list(x[nrow(x), ]), list(
+    team = "California", away_team_runs = "8", opponent = "Nebraska",
+    home_team_runs = "2", inning = 7L, top_bottom = "bottom",
+    events = "Smith, M. lined out to rf.", game_id = 1855202, play_id = "1855202_7_1_3"
+  ))
+})
+
+test_that("an inning in progress, with the home side still empty, is read", {
+  skip_on_cran()
+  inning <- dplyr::tibble(A = c("Lee walked.", "Diaz stole second."), Score = "0-0", B = NA)
+  x <- .parse_ncaa_softball_pbp(list(inning), 1)
+
+  expect_equal(x$events, inning$A)
+  expect_equal(x$top_bottom, c("top", "top"))
+})
+
 test_that("a page with no innings is an error, not an empty season", {
   skip_on_cran()
   expect_error(.parse_ncaa_softball_pbp(page()[1:1], 1), "No play-by-play found")
