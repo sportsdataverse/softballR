@@ -51,8 +51,8 @@ ncaa_softball_pbp <- function(game_id){
     away <- inning[[1]]
     home <- inning[[3]]
 
-    # Only the inning's "R: 0, H: 0, E: 0, LOB: 0" line has text on both sides
-    keep <- xor(away != "", home != "")
+    # A play has text on one side; the inning ends with a "R: 0, H: 0, E: 0, LOB: 0" line
+    keep <- xor(away != "", home != "") & !grepl("^R: [0-9]+, H: ", paste0(away, home))
     top <- away[keep] != ""
     score <- strsplit(inning[[2]][keep], "-", fixed = TRUE)
 

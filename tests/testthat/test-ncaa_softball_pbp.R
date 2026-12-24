@@ -52,10 +52,11 @@ test_that("a bottom-half row is complete", {
 
 test_that("an inning in progress, with the home side still empty, is read", {
   skip_on_cran()
-  inning <- dplyr::tibble(A = c("Lee walked.", "Diaz stole second."), Score = "0-0", B = NA)
+  plays <- c("Lee walked.", "Diaz stole second.")
+  inning <- dplyr::tibble(A = c(plays, "R: 0, H: 0, E: 0, LOB: 2"), Score = "0-0", B = NA)
   x <- .parse_ncaa_softball_pbp(list(inning), 1)
 
-  expect_equal(x$events, inning$A)
+  expect_equal(x$events, plays)
   expect_equal(x$top_bottom, c("top", "top"))
 })
 
