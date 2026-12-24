@@ -1,7 +1,7 @@
 #' Load NCAA PBP
 #'
 #' @description Play-by-play for every game of an NCAA season. The
-#'   softballR-data release starts in 2021 (D1, D2 and D3); any season up to the
+#'   softballR-data release holds 2021 to 2023 (D1, D2 and D3); any season up to the
 #'   current calendar year is accepted and a season that has not been published
 #'   yet returns a `try-error` from the download.
 #'
@@ -14,6 +14,9 @@
 #'     runs and bases do not add up play by play.
 #'   * 10,361 rows of the 2021 D1 file are repeated. `dplyr::distinct()` drops
 #'     them.
+#'   * About half the games of the 2023 D2 file have their innings out of order.
+#'     Within a game, sort by `inning`, then `top_bottom` ("bottom" first,
+#'     because of the first fault), then the last number of `play_id`.
 #' @param season YYYY
 #' @param division D1, D2, or D3
 #'
@@ -22,7 +25,7 @@
 #' @importFrom stringr str_replace
 #' @export
 #'
-#' @examples try(load_ncaa_softball_pbp(2024))
+#' @examples try(load_ncaa_softball_pbp(2023))
 load_ncaa_softball_pbp <- function(season, division = "D1"){
 
   if(!is.numeric(season)) stop("Invalid Input")

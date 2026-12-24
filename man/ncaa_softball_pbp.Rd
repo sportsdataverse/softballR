@@ -13,9 +13,9 @@ ncaa_softball_pbp(game_id)
 A tibble with one row per page entry:\tabular{lll}{
    col_name \tab types \tab description \cr
    team \tab character \tab Team at bat. \cr
-   away_team_runs \tab character \tab Away team's runs on the page's running score. \cr
+   away_team_runs \tab character \tab Runs so far of the away team, the one that bats first. \cr
    opponent \tab character \tab Team in the field. \cr
-   home_team_runs \tab character \tab Home team's runs on the page's running score. \cr
+   home_team_runs \tab character \tab Runs so far of the home team. \cr
    inning \tab integer \tab Inning number. \cr
    top_bottom \tab character \tab Half of the inning: "top" when the away team bats, otherwise "bottom". \cr
    events \tab character \tab Text of the entry. \cr

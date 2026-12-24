@@ -10,9 +10,9 @@
 #'  |col_name       |types     |description                                                            |
 #'  |:--------------|:---------|:----------------------------------------------------------------------|
 #'  |team           |character |Team at bat.                                                           |
-#'  |away_team_runs |character |Away team's runs on the page's running score.                          |
+#'  |away_team_runs |character |Runs so far of the away team, the one that bats first.                 |
 #'  |opponent       |character |Team in the field.                                                     |
-#'  |home_team_runs |character |Home team's runs on the page's running score.                          |
+#'  |home_team_runs |character |Runs so far of the home team.                                          |
 #'  |inning         |integer   |Inning number.                                                         |
 #'  |top_bottom     |character |Half of the inning: "top" when the away team bats, otherwise "bottom". |
 #'  |events         |character |Text of the entry.                                                     |
