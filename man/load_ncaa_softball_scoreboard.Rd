@@ -17,11 +17,11 @@ dataframe of all games from NCAA website from selected season
 \description{
 Supports 2012-2025 for D1 and 2016-2025 for D2 and D3.
 
-The files were repaired in December 2026, most recently on REPAIR_DATE: wrong
-team names and ids and the scores of many doubleheaders were corrected, most
-missing home scores were filled in, and home and away, which were swapped in
-most games of 2018, were put right. If you downloaded them before that date,
-download them again.
+The files were repaired in December 2026, most recently on December 25, 2026:
+wrong team names and ids and the scores of many doubleheaders were corrected,
+most missing home scores were filled in, and home and away, which were swapped
+in most games of 2018, were put right. If you downloaded them on or before that
+date, download them again.
 
 Known faults that remain:
 \itemize{

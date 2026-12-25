@@ -21,12 +21,13 @@
   most missing home scores are filled in. The help pages list what is still wrong.
 * `load_ncaa_softball_scoreboard()`: 735 doubleheaders whose scores were paired
   wrongly, nearly all of 2013 to 2018, were repaired in the published files, the
-  last of them on REPAIR_DATE: 631 rows of games that never happened or were
-  repeats are gone, and 1,070 games have another score. If your files are older,
-  download them again. The help page says which seasons still have the fault.
+  last of them on December 25, 2026: 631 rows of games that never happened or were
+  repeats are gone, and 1,070 games have another score. If you downloaded the files
+  on or before that date, download them again. The help page says which seasons
+  still have the fault.
 * `load_ncaa_softball_scoreboard()`: in the published files of 2018, home and away
-  were swapped in most games. 21,023 games were put right on REPAIR_DATE. If your
-  code swaps the teams of 2018, remove that step and download the files again.
+  were swapped in most games. 21,023 games were put right on December 25, 2026. If
+  your code swaps the teams of 2018, remove that step and download the files again.
 * `load_ncaa_softball_scoreboard()` now loads 2025, for all three divisions. A
   season without a published file gives an error that names the valid seasons.
 * `ncaa_softball_scoreboard()` and `ncaa_softball_season_scoreboard()` name every
