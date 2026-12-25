@@ -59,3 +59,26 @@ test_that("only final games are kept, and a canceled game does not remove its ne
   expect_null(read("<tr><td>No games</td></tr>"))
   expect_null(read(game("2", yale, rice, status = "Canceled")))
 })
+
+test_that("a series header, extra cells and extra text do not change the teams", {
+  skip_on_cran()
+  header <- '<td colspan="2"><a href="/teams/9"><img height="20px" width="30px" alt="x" src="http://logos/9.gif" /> #4 Piedmont (25-18)</a></td>'
+  page <- paste0(game("1", francis, yale, status = "Final<br/>(8)"), game("2", yale, list("0", "Warner", "4<br/>x", link = FALSE)))
+  page <- gsub('(<tr id="contest_[0-9]+">\n)', paste0("\\1", header), page)
+  page <- gsub('<td align="right"><div id="score_', '<td>0</td><td>2</td><td align="right"><div id="score_', page, fixed = TRUE)
+  x <- read(page)
+
+  expect_equal(x$away_team, c("St. Francis (IL)", "Yale"))
+  expect_equal(x$home_team, c("Yale", "Warner"))
+  expect_equal(x$away_team_logo, c(NA, "http://logos/11.gif"))
+  expect_equal(x$home_team_logo, c("http://logos/11.gif", NA))
+  expect_equal(x$home_team_runs, c(5, 4))
+})
+
+test_that("a game without a readable team name or score does not stop the rest", {
+  skip_on_cran()
+  expect_message(x <- read(game("1", list("0", "", 3, link = FALSE), yale), game("2", rice, yale)), "game 1")
+  expect_equal(x$away_team, c(NA, "Rice"))
+  expect_equal(read(game("1", list("11", "Yale", ""), rice), game("2", rice, yale))$game_id, "2")
+  expect_equal(nrow(read(game("2", rice, yale), game("2", rice, yale))), 1)
+})

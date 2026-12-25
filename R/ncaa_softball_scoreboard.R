@@ -82,8 +82,8 @@ ncaa_softball_scoreboard <- function(date, division = "D1"){
 }
 
 # A game is every <tr id="contest_{game_id}">, one per team. A team from outside
-# the NCAA has no logo and no link, only its name, so each team is read from the
-# cells in front of its own score.
+# the NCAA has an empty logo cell and no link, only its name in the next cell, so
+# each team is read from the cells in front of its own score.
 .parse_ncaa_softball_scoreboard <- function(page){
 
   rows <- rvest::html_elements(page, "tr[id^='contest_']")
@@ -94,21 +94,25 @@ ncaa_softball_scoreboard <- function(date, division = "D1"){
 
   clean <- function(x) trimws(gsub("[[:space:]]+", " ", x))
 
-  read_team <- function(score, side){
+  # The first text of a node, without what follows a line break in it
+  first_text <- function(node) clean(rvest::html_text(rvest::html_element(node, xpath = "./text()[normalize-space()]")))
+
+  read_team <- function(score, side, id){
 
     cells <- rvest::html_elements(score, xpath = "ancestor::td[1]/preceding-sibling::td[not(@rowspan)]")
     text <- clean(rvest::html_text(cells))
-    name <- utils::tail(which(text != ""), 1)
-    if(length(name) == 0) stop("No team name found on the scoreboard")
+    link <- rvest::html_attr(rvest::html_element(cells, "a[target='TEAMS_WIN']"), "href")
 
-    logo <- rvest::html_elements(cells, "img")
-    link <- rvest::html_attr(rvest::html_elements(cells[name], "a[href*='/teams/']"), "href")
+    at <- which(!is.na(link))[1]
+    if(is.na(at)) at <- which(text[-1] != "" & text[-length(text)] == "")[1] + 1
+    if(is.na(at)) message("No ", side, " team name found for game ", id)
+
+    # The logo is in the cell before the name
+    logo <- if(is.na(at) || at == 1) NA else rvest::html_attr(rvest::html_element(cells[at - 1], "img"), "src")
 
     # The name can carry a rank and a record: "#4 Piedmont (25-18)"
-    team <- c(stringr::str_remove_all(text[name], "^#[0-9]+ | \\([0-9]+(-[0-9]+)+\\)$"),
-              if(length(link) > 0) sub(".*/teams/", "", link[1]) else NA,
-              if(length(logo) > 0) rvest::html_attr(logo[length(logo)], "src") else NA,
-              clean(rvest::html_text(score)))
+    team <- c(stringr::str_remove_all(text[at], "^#[0-9]+ | \\([0-9]+(-[0-9]+)+\\)$"),
+              sub(".*/teams/", "", link[at]), logo, first_text(score))
 
     names(team) <- paste0(side, c("_team", "_team_id", "_team_logo", "_team_runs"))
 
@@ -122,14 +126,14 @@ ncaa_softball_scoreboard <- function(date, division = "D1"){
 
     if(any(grepl("Canceled|Ppd", rvest::html_text(game)))) return(NULL)
 
-    status <- clean(rvest::html_text(rvest::html_elements(game, "div[class^='livestream']")))
+    status <- first_text(rvest::html_elements(game, "div[class^='livestream']"))
     scores <- rvest::html_elements(game, "div[id^='score_']")
 
     if(!("Final" %in% status) || length(scores) < 2) return(NULL)
 
     game_date <- clean(rvest::html_text(rvest::html_elements(game, "td[rowspan='2']"))[1])
 
-    cbind(read_team(scores[1], "away"), read_team(scores[2], "home"),
+    cbind(read_team(scores[1], "away", id), read_team(scores[2], "home", id),
           data.frame(game_date, game_id = id, status = "Final"))
 
   })
@@ -139,7 +143,7 @@ ncaa_softball_scoreboard <- function(date, division = "D1"){
   if(is.null(games)) return(NULL)
 
   games %>%
-    dplyr::filter(away_team_runs != "") %>%
+    dplyr::filter(!is.na(away_team_runs)) %>%
     dplyr::mutate(home_team_runs = as.numeric(home_team_runs),
                   away_team_runs = as.numeric(away_team_runs),
                   game_date = stringr::str_remove_all(game_date, " \\([12]\\)| ?\\*If necessary")) %>%
