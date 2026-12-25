@@ -7,7 +7,7 @@
 ncaa_softball_season_scoreboard(season, division = "D1")
 }
 \arguments{
-\item{season}{YYYY 2016-2023}
+\item{season}{YYYY 2017-2025}
 
 \item{division}{"D1", "D2", or "D3"}
 }
@@ -15,7 +15,7 @@ ncaa_softball_season_scoreboard(season, division = "D1")
 data frame of date, team names and their scores
 }
 \description{
-Provides the score and some other info for all D1, D2, and D3 games from 2016-2023 (for now)
+Provides the score and some other info for all D1, D2, and D3 games from 2017-2025
 }
 \examples{
 season = "2024"

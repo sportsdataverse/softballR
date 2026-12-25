@@ -69,6 +69,8 @@ importFrom(magrittr,
   extract2
 )
 importFrom(rvest,
+  html_attr,
+  html_elements,
   html_table,
   html_text,
   read_html
