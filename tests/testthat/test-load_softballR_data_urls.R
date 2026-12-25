@@ -26,6 +26,13 @@ test_that("loaders open the softballR-data files at the sportsdataverse address"
   expect_equal(addresses(load_ncaa_softball_scoreboard, 2022:2023, "D2"),
                paste0(repo, c("ncaa_scoreboard_D2_2022.RDS", "ncaa_scoreboard_D2_2023.RDS")))
 
+  expect_equal(addresses(load_ncaa_softball_scoreboard, 2012:2025),
+               paste0(repo, "ncaa_scoreboard_", 2012:2025, ".RDS"))
+  for (d in c("D2", "D3")) {
+    expect_equal(addresses(load_ncaa_softball_scoreboard, 2016:2025, d),
+                 paste0(repo, "ncaa_scoreboard_", d, "_", 2016:2025, ".RDS"))
+  }
+
   # Two sets of Division III files are saved with a capital D
   expect_equal(addresses(load_ncaa_softball_playerbox, 2021:2022, "Hitting", "D3"),
                paste0(repo, c("D3_hitting_box_scores_2021.RDS", "d3_hitting_box_scores_2022.RDS")))
