@@ -3,6 +3,7 @@
 #' @author Tyson King
 #' @description Supports 2016-2025. Every team is named, including teams from
 #'   outside the NCAA. Those have no id or logo on the page, so theirs are `NA`.
+#'   A game whose team name can't be read is kept, with an `NA` name and a message.
 #' @param date "YYYY-MM-DD"
 #' @param division "D1", "D2", or "D3"
 #'
@@ -103,7 +104,7 @@ ncaa_softball_scoreboard <- function(date, division = "D1"){
     text <- clean(rvest::html_text(cells))
     link <- rvest::html_attr(rvest::html_element(cells, "a[target='TEAMS_WIN']"), "href")
 
-    at <- which(!is.na(link))[1]
+    at <- which(!is.na(link) & text != "")[1]
     if(is.na(at)) at <- which(text[-1] != "" & text[-length(text)] == "")[1] + 1
     if(is.na(at)) message("No ", side, " team name found for game ", id)
 

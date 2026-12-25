@@ -75,6 +75,15 @@ test_that("a series header, extra cells and extra text do not change the teams",
   expect_equal(x$home_team_runs, c(5, 4))
 })
 
+test_that("a logo with a link of its own does not hide the name", {
+  skip_on_cran()
+  page <- gsub('(<img [^>]*>)', '<a target="TEAMS_WIN" href="/teams/11">\\1</a>', game("1", yale, francis))
+  x <- read(page)
+  expect_equal(x$away_team, "Yale")
+  expect_equal(x$away_team_logo, "http://logos/11.gif")
+  expect_equal(x$home_team, "St. Francis (IL)")
+})
+
 test_that("a game without a readable team name or score does not stop the rest", {
   skip_on_cran()
   expect_message(x <- read(game("1", list("0", "", 3, link = FALSE), yale), game("2", rice, yale)), "game 1")

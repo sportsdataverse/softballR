@@ -17,6 +17,7 @@ data frame of date, team names and their scores
 \description{
 Supports 2016-2025. Every team is named, including teams from
 outside the NCAA. Those have no id or logo on the page, so theirs are \code{NA}.
+A game whose team name can't be read is kept, with an \code{NA} name and a message.
 }
 \examples{
 date = "2022-03-05"
