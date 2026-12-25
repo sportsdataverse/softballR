@@ -22,11 +22,11 @@ load_ncaa_softball_scoreboard <- function(season, division = "D1"){
 
     if(division == "D1"){
 
-      url <- glue::glue("https://github.com/tmking2002/softballR-data/blob/main/data/ncaa_scoreboard_{season}.RDS?raw=true")
+      url <- glue::glue("https://github.com/sportsdataverse/softballR-data/blob/main/data/ncaa_scoreboard_{season}.RDS?raw=true")
 
     } else{
 
-      url <- glue::glue("https://github.com/tmking2002/softballR-data/blob/main/data/ncaa_scoreboard_{division}_{season}.RDS?raw=true")
+      url <- glue::glue("https://github.com/sportsdataverse/softballR-data/blob/main/data/ncaa_scoreboard_{division}_{season}.RDS?raw=true")
 
     }
 
@@ -44,11 +44,11 @@ load_ncaa_softball_scoreboard <- function(season, division = "D1"){
 
       if(division == "D1"){
 
-        url <- glue::glue("https://github.com/tmking2002/softballR-data/blob/main/data/ncaa_scoreboard_{season[i]}.RDS?raw=true")
+        url <- glue::glue("https://github.com/sportsdataverse/softballR-data/blob/main/data/ncaa_scoreboard_{season[i]}.RDS?raw=true")
 
       } else{
 
-        url <- glue::glue("https://github.com/tmking2002/softballR-data/blob/main/data/ncaa_scoreboard_{division}_{season[i]}.RDS?raw=true")
+        url <- glue::glue("https://github.com/sportsdataverse/softballR-data/blob/main/data/ncaa_scoreboard_{division}_{season[i]}.RDS?raw=true")
 
       }
 
