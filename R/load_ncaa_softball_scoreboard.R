@@ -33,7 +33,8 @@
 #'     with two or three rows can't be checked.
 #'   * In 2018 the home and away teams look swapped in all three divisions: the
 #'     team shown as home won 43 to 45% of the games, against 53 to 60% in every
-#'     other season. Each team still has its own runs.
+#'     other season. Apart from the games in the first points above, each team
+#'     still has its own runs.
 #'   * Some games are listed twice, under two ids: at least 17 in 2021 to 2023,
 #'     and more in 2012 to 2018.
 #'
