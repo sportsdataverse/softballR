@@ -13,8 +13,8 @@
   Files downloaded before that date do not match, so download them again and
   drop any code that swaps the halves or sorts "bottom" first. The help page
   lists the faults that remain.
-* The `load_*` functions read from `sportsdataverse/softballR-data`, where the
-  data repository now lives, instead of its old address.
+* The loaders that read the softballR-data repository now all use its current
+  address, `sportsdataverse/softballR-data`.
 
 * `load_ncaa_softball_groups()`, `load_ncaa_softball_group_seasons()`,
   `load_ncaa_softball_group_aliases()` and

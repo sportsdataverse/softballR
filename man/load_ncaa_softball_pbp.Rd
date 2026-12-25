@@ -15,7 +15,7 @@ load_ncaa_softball_pbp(season, division = "D1")
 dataframe of all play by play data for an NCAA season
 }
 \description{
-Play-by-play for every game of an NCAA season. The
+Play-by-play for the games of an NCAA season. The
 softballR-data release holds 2021 to 2023 (D1, D2 and D3); any season up to the
 current calendar year is accepted and a season that has not been published
 yet returns a \code{try-error} from the download.
@@ -30,11 +30,12 @@ Known faults that remain in those files:
 \itemize{
 \item Substitutions, and entries with only a steal, a run or an advance, are
 mostly missing, so runs and bases do not add up play by play.
-\item \code{play_id} counts only the rows kept. The same id from
+\item \code{play_id} does not count those missing entries. The same id from
 \code{\link[=ncaa_softball_pbp]{ncaa_softball_pbp()}} can be a different play: do not join on it.
-\item The row number in \code{play_id} starts at 2 in 85,982 half-innings, where a
-header line of the page took number 1. The gap is not a missing play.
+\item The row number in \code{play_id} starts at 2 in 85,982 top halves, because the
+page's header line was counted as row 1. No play is missing there.
 \item The last score differs from the scoreboard in 1,569 games.
+\item 1,220 games on the scoreboard have no plays.
 }
 }
 \examples{

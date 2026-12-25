@@ -1,6 +1,6 @@
 #' Load NCAA PBP
 #'
-#' @description Play-by-play for every game of an NCAA season. The
+#' @description Play-by-play for the games of an NCAA season. The
 #'   softballR-data release holds 2021 to 2023 (D1, D2 and D3); any season up to the
 #'   current calendar year is accepted and a season that has not been published
 #'   yet returns a `try-error` from the download.
@@ -14,11 +14,12 @@
 #'   Known faults that remain in those files:
 #'   * Substitutions, and entries with only a steal, a run or an advance, are
 #'     mostly missing, so runs and bases do not add up play by play.
-#'   * `play_id` counts only the rows kept. The same id from
+#'   * `play_id` does not count those missing entries. The same id from
 #'     [ncaa_softball_pbp()] can be a different play: do not join on it.
-#'   * The row number in `play_id` starts at 2 in 85,982 half-innings, where a
-#'     header line of the page took number 1. The gap is not a missing play.
+#'   * The row number in `play_id` starts at 2 in 85,982 top halves, because the
+#'     page's header line was counted as row 1. No play is missing there.
 #'   * The last score differs from the scoreboard in 1,569 games.
+#'   * 1,220 games on the scoreboard have no plays.
 #' @param season YYYY
 #' @param division D1, D2, or D3
 #'
