@@ -9,7 +9,8 @@
 #'   now bats in the "top" half, in `top_bottom` and in `play_id`; the halves
 #'   were reversed before. Rows run inning by inning with the top half first, and
 #'   10,361 repeated rows are gone from the 2021 D1 file. Files downloaded
-#'   before that date do not match: download them again.
+#'   before that date do not match: download them again, and drop any code that
+#'   swaps the halves or sorts "bottom" first.
 #'
 #'   Known faults that remain in those files:
 #'   * Substitutions, and entries with only a steal, a run or an advance, are
@@ -17,13 +18,13 @@
 #'   * `play_id` does not count those missing entries. The same id from
 #'     [ncaa_softball_pbp()] can be a different play: do not join on it.
 #'   * The row number in `play_id` starts at 2 in 85,982 top halves, because the
-#'     page's header line was counted as row 1. No play is missing there.
+#'     page's header line was counted as row 1. The skipped number is not a play.
 #'   * The last score differs from the scoreboard in 1,569 games.
 #'   * 1,220 games on the scoreboard have no plays.
 #' @param season YYYY
 #' @param division D1, D2, or D3
 #'
-#' @return dataframe of all play by play data for an NCAA season
+#' @return dataframe of the published play by play data for an NCAA season
 #' @importFrom glue glue
 #' @importFrom stringr str_replace
 #' @export

@@ -12,7 +12,7 @@ load_ncaa_softball_pbp(season, division = "D1")
 \item{division}{D1, D2, or D3}
 }
 \value{
-dataframe of all play by play data for an NCAA season
+dataframe of the published play by play data for an NCAA season
 }
 \description{
 Play-by-play for the games of an NCAA season. The
@@ -24,7 +24,8 @@ The 2021 to 2023 files were corrected on December 24, 2026. The away team
 now bats in the "top" half, in \code{top_bottom} and in \code{play_id}; the halves
 were reversed before. Rows run inning by inning with the top half first, and
 10,361 repeated rows are gone from the 2021 D1 file. Files downloaded
-before that date do not match: download them again.
+before that date do not match: download them again, and drop any code that
+swaps the halves or sorts "bottom" first.
 
 Known faults that remain in those files:
 \itemize{
@@ -33,7 +34,7 @@ mostly missing, so runs and bases do not add up play by play.
 \item \code{play_id} does not count those missing entries. The same id from
 \code{\link[=ncaa_softball_pbp]{ncaa_softball_pbp()}} can be a different play: do not join on it.
 \item The row number in \code{play_id} starts at 2 in 85,982 top halves, because the
-page's header line was counted as row 1. No play is missing there.
+page's header line was counted as row 1. The skipped number is not a play.
 \item The last score differs from the scoreboard in 1,569 games.
 \item 1,220 games on the scoreboard have no plays.
 }
