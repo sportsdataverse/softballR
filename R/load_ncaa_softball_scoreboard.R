@@ -34,11 +34,13 @@
 #'     every game has one. The box scores of 2012 are incomplete, so its days
 #'     with two or three rows can't be checked.
 #'   * In 815 games of 2018 (75 in D1, 371 in D2 and 369 in D3) home and away
-#'     could not be checked, and most are probably still swapped. In about 450 of
-#'     them a team is missing. The others were settled from the box scores, which
-#'     list the visiting team first. On about 80 days when two teams met twice, one
-#'     game was put right and the other could not be, so the teams change sides.
-#'     Apart from the games in the points above, each team has its own runs.
+#'     could not be settled, and most are probably still swapped. In about 450 of
+#'     them a team is missing. On about 80 days when two teams met twice, one game
+#'     was put right and the other could not be, so the teams change sides. The
+#'     rest of the 2018 games were settled from the box scores, which list the
+#'     visiting team first, so don't swap the whole season. As far as the box
+#'     scores show, each team has its own runs, apart from the games in the points
+#'     above.
 #'   * Some games are listed twice, under two ids: at least 17 in 2021 to 2023,
 #'     and more in 2012 to 2018.
 #'
