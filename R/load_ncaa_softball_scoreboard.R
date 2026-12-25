@@ -2,9 +2,11 @@
 #'
 #' @description Supports 2012-2025 for D1 and 2016-2025 for D2 and D3.
 #'
-#'   The files were repaired on December 25, 2026: wrong team names and ids were
-#'   corrected, and most missing home scores were filled in. If you downloaded
-#'   them before that date, download them again.
+#'   The files were repaired in December 2026, most recently on December 25, 2026:
+#'   wrong team names and ids and the scores of many doubleheaders were corrected,
+#'   most missing home scores were filled in, and home and away, which were swapped
+#'   in most games of 2018, were corrected. If you downloaded them on or before that
+#'   date, download them again.
 #'
 #'   Known faults that remain:
 #'   * The home team is unknown (`NA`) in 1,473 games, mostly D2 and D3 games of
@@ -17,13 +19,15 @@
 #'   * 14 games show the same team as both away and home.
 #'   * The home score is missing in 141 games, 84 of them D2 games of 2024.
 #'   * Many doubleheaders of 2012 to 2018 still have rows or scores that are
-#'     wrong. (Almost 600 others were repaired in December 2026.)
+#'     wrong. (About 735 others were repaired in December 2026.)
 #'     - About 410, most of them D1 games of 2012 and 2013, list four rows for
 #'       two games: every away score with every home score, or each result twice.
-#'     - About 190 days of 2013 to 2018 list three rows. Most are two games and
-#'       a third row that repeats one of them or shows a score that never
-#'       happened; a few are three real games.
-#'     - About 35 more of 2013 to 2018 list two rows that disagree with a box
+#'     - 56 days of 2013 to 2018 list three rows with the same home team. On 26
+#'       of them a fourth row has home and away swapped; these are like the
+#'       days with four rows. Six have a box score for each row. Most of the
+#'       other 24 are probably two games and a third row that repeats one of
+#'       them or shows a score that never happened.
+#'     - About 35 days of 2013 to 2018 list two rows that disagree with a box
 #'       score.
 #'
 #'     The score next to a `game_id` can belong to another row. For 2013 to 2018,
@@ -31,10 +35,16 @@
 #'     ([load_ncaa_softball_playerbox()]), added up by team and `game_id`; not
 #'     every game has one. The box scores of 2012 are incomplete, so its days
 #'     with two or three rows can't be checked.
-#'   * In 2018 the home and away teams look swapped in all three divisions: the
-#'     team shown as home won 43 to 45% of the games, against 53 to 60% in every
-#'     other season. Apart from the games in the first points above, each team
-#'     still has its own runs.
+#'   * In 815 games of 2018 (75 in D1, 371 in D2 and 369 in D3) home and away
+#'     could not be settled. In D1 and D2 most of them are probably swapped; in
+#'     D3 it is unclear. In about 450 of the 815 a team is missing or listed
+#'     twice. About 315 others have no box score, and there the runs can also be
+#'     next to the wrong team. In the last 50 or so the box score doesn't settle
+#'     it. The rest of the 2018 games were settled from the box scores, which
+#'     list the visiting team first, so don't swap the whole season. Two teams
+#'     that change sides between two games on one day are not by themselves a
+#'     sign of a fault: the box scores confirm it on about 200 days of 2018, and
+#'     about 80 days are unsettled.
 #'   * Some games are listed twice, under two ids: at least 17 in 2021 to 2023,
 #'     and more in 2012 to 2018.
 #'
