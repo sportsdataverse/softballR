@@ -21,7 +21,8 @@
 #'     - About 410, most of them D1 games of 2012 and 2013, list four rows for
 #'       two games: every away score with every home score, or each result twice.
 #'     - About 190 days of 2013 to 2018 list three rows. Most are two games and
-#'       a score that never happened; a few are three real games.
+#'       a third row that repeats one of them or shows a score that never
+#'       happened; a few are three real games.
 #'     - About 35 more of 2013 to 2018 list two rows that disagree with a box
 #'       score.
 #'
