@@ -1,6 +1,25 @@
 #' Load NCAA Scoreboard
 #'
-#' @description Supports 2016-2023 for all divisions
+#' @description Supports 2012-2024 for D1 and 2016-2024 for D2 and D3.
+#'
+#'   The files were repaired on December 25, 2026: wrong team names and ids were
+#'   corrected, and most missing home scores were filled in. If you downloaded
+#'   them before that date, download them again.
+#'
+#'   Known faults that remain:
+#'   * The home team is unknown (`NA`) in 1,244 games, mostly D2 and D3 games of
+#'     2018 and 2019 and, in D1, games of 2012 to 2015.
+#'   * In about 400 more games the home team shown may belong to the next game on
+#'     the page.
+#'   * In both cases the away team's name, id and logo can be the home team's. The
+#'     runs are right for the away and home sides, so the runs next to such a name
+#'     are the opponent's.
+#'   * 14 games show the same team as both away and home.
+#'   * The home score is missing in 96 games, 84 of them D2 games of 2024.
+#'   * At least 17 games of 2021 to 2023 are listed twice, under two ids.
+#'
+#'   Teams from outside the NCAA have no id or logo on the page, so theirs are
+#'   `NA`. Keep that in mind when you join on a team id.
 #' @param season YYYY format, pass season or vector of seasons
 #' @param division "D1", "D2", or "D3"
 #'

@@ -27,16 +27,25 @@ were reversed before. Rows run inning by inning with the top half first, and
 before that date do not match: download them again, and drop any code that
 swaps the halves or sorts "bottom" first.
 
+Scores were repaired on December 25, 2026. If you downloaded these files
+before that date, download them again. 587 more games now end on the
+scoreboard's score, and 17 games that were filed under two ids keep one. The
+runs of 191 games are \code{NA}, because the page gave no usable score for them.
+Except for those 17, the counts here and below cover all three divisions'
+files, and a game between two divisions is in both files and counts twice.
+
 Known faults that remain in those files:
 \itemize{
 \item Substitutions, and entries with only a steal, a run or an advance, are
 mostly missing, so runs and bases do not add up play by play.
 \item \code{play_id} does not count those missing entries. The same id from
 \code{\link[=ncaa_softball_pbp]{ncaa_softball_pbp()}} can be a different play: do not join on it.
-\item The row number in \code{play_id} starts at 2 in 85,982 top halves, because the
+\item The row number in \code{play_id} starts at 2 in 85,953 top halves, because the
 page's header line was counted as row 1. The skipped number is not a play.
-\item The last score differs from the scoreboard in 1,569 games.
-\item 1,220 games on the scoreboard have no plays.
+\item The last score still differs from the scoreboard in 790 games, mostly
+because the play that scored is not in the file.
+\item 1,238 games on the scoreboard have no plays. At least 18 of them are the
+second listing of a game whose plays are under its other id.
 }
 }
 \examples{
