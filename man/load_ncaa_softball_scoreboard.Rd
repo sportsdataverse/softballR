@@ -32,7 +32,11 @@ runs are right for the away and home sides, so the runs next to such a name
 are the opponent's.
 \item 14 games show the same team as both away and home.
 \item The home score is missing in 141 games, 84 of them D2 games of 2024.
-\item At least 17 games of 2021 to 2023 are listed twice, under two ids.
+\item In about 600 doubleheaders of 2012 to 2018, most of them D1 games of 2012
+to 2015, four rows are listed for two games: every away score with every
+home score. About half of those rows are not real results.
+\item Some games are listed twice, under two ids, at least 17 of them in 2021 to
+2023.
 }
 
 Teams from outside the NCAA have no id or logo on the page, so theirs are
