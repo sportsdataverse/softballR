@@ -27,12 +27,13 @@ were reversed before. Rows run inning by inning with the top half first, and
 before that date do not match: download them again, and drop any code that
 swaps the halves or sorts "bottom" first.
 
-Scores were repaired on December 25, 2026, so download files from before
-that date again. 587 games now end on the scoreboard's score, and 17 games
-that were filed under two ids keep one. The runs of 191 games are \code{NA}: the
-source gives no usable score for them.
+Scores were repaired on December 25, 2026. If you downloaded these files
+before that date, download them again. 587 more games now end on the
+scoreboard's score, and 17 games that were filed under two ids keep one. The
+runs of 191 games are \code{NA}, because the page gave no usable score for them.
 
-Known faults that remain in those files:
+Known faults that remain in those files. The counts cover all three
+divisions; a game between two divisions is in both files and counts twice.
 \itemize{
 \item Substitutions, and entries with only a steal, a run or an advance, are
 mostly missing, so runs and bases do not add up play by play.
@@ -42,8 +43,8 @@ mostly missing, so runs and bases do not add up play by play.
 page's header line was counted as row 1. The skipped number is not a play.
 \item The last score still differs from the scoreboard in 790 games, mostly
 because the play that scored is not in the file.
-\item 1,238 games on the scoreboard have no plays. 18 of them are the second
-listing of a game whose plays are under its other id.
+\item 1,238 games on the scoreboard have no plays. At least 18 of them are the
+second listing of a game whose plays are under its other id.
 }
 }
 \examples{

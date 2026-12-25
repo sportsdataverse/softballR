@@ -1,6 +1,6 @@
 #' Load NCAA Roster
 #'
-#' @description Supports 2016-2023 for all divisions
+#' @description Supports 2021-2023 for all divisions
 #' @param season YYYY format, pass season or vector of seasons 2021-2023
 #' @param division "D1", "D2", or "D3"
 #'

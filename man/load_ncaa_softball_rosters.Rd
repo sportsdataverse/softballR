@@ -15,7 +15,7 @@ load_ncaa_softball_rosters(season, division = "D1")
 dataframe of all rosters from given season(s) and division
 }
 \description{
-Supports 2016-2023 for all divisions
+Supports 2021-2023 for all divisions
 }
 \examples{
 try(load_ncaa_softball_rosters(2022:2023))

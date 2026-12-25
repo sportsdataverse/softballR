@@ -14,10 +14,11 @@
   drop any code that swaps the halves or sorts "bottom" first. The help page
   lists the faults that remain.
 * `load_ncaa_softball_pbp()` and `load_ncaa_softball_scoreboard()`: the published
-  files were repaired on December 25, 2026, so download older copies again. In the
-  play-by-play, 587 games now end on the right score, 191 games without a usable
-  score have `NA` runs, and 17 games filed under two ids keep one. The scoreboards
-  have the right team names and ids, and home scores that were missing.
+  files were repaired on December 25, 2026. If you downloaded them before that
+  date, download them again. In the play-by-play, 587 more games end on the right
+  score, 191 games without a usable score have `NA` runs, and 17 games filed under
+  two ids keep one. In the scoreboards, wrong team names and ids are corrected and
+  most missing home scores are filled in. The help pages list what is still wrong.
 * `ncaa_softball_scoreboard()` and `ncaa_softball_season_scoreboard()` name every
   team. A team from outside the NCAA has no logo on the page; its name used to be
   dropped, which moved the home team into the away columns and could put a team
