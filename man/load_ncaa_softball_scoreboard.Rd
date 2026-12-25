@@ -39,9 +39,11 @@ wrong. (About 735 others were repaired in December 2026.)
 \itemize{
 \item About 410, most of them D1 games of 2012 and 2013, list four rows for
 two games: every away score with every home score, or each result twice.
-\item 56 days of 2013 to 2018 list three rows. Six of them have a box score
-for each row. Most others are probably two games and a third row that
-repeats one of them or shows a score that never happened.
+\item 56 days of 2013 to 2018 list three rows with the same home team. On 26
+of them a fourth row has the teams the other way round; these are like
+the days with four rows. Six have a box score for each row. Most of the
+other 24 are probably two games and a third row that repeats one of
+them or shows a score that never happened.
 \item About 35 days of 2013 to 2018 list two rows that disagree with a box
 score.
 }
@@ -52,13 +54,13 @@ trust the runs in the hitting box scores
 every game has one. The box scores of 2012 are incomplete, so its days
 with two or three rows can't be checked.
 \item In 815 games of 2018 (75 in D1, 371 in D2 and 369 in D3) home and away
-could not be settled, and most are probably still swapped. In about 450 of
-them a team is missing. On about 80 days when two teams met twice, one game
-was put right and the other could not be, so the teams change sides. The
-rest of the 2018 games were settled from the box scores, which list the
-visiting team first, so don't swap the whole season. As far as the box
-scores show, each team has its own runs, apart from the games in the points
-above.
+could not be settled. In D1 and D2 most of them are probably swapped; in
+D3 it is unclear. In about 450 of the 815 a team is missing. Nearly all
+the others have no box score, and there the runs can also be next to the
+wrong team. The rest of the 2018 games were settled from the box scores,
+which list the visiting team first, so don't swap the whole season. Two
+teams that change sides between two games on one day are no sign of a
+fault: that is right on about 200 days of 2018 and doubtful on about 80.
 \item Some games are listed twice, under two ids: at least 17 in 2021 to 2023,
 and more in 2012 to 2018.
 }

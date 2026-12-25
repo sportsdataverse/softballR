@@ -22,8 +22,8 @@
 * `load_ncaa_softball_scoreboard()`: 735 doubleheaders whose scores were paired
   wrongly, nearly all of 2013 to 2018, were repaired in the published files, the
   last of them on REPAIR_DATE: 631 rows of games that never happened or were
-  repeats are gone, and 1,070 games have another score. The help page says which
-  seasons still have the fault.
+  repeats are gone, and 1,070 games have another score. If your files are older,
+  download them again. The help page says which seasons still have the fault.
 * `load_ncaa_softball_scoreboard()`: in the published files of 2018, home and away
   were swapped in most games. 21,023 games were put right on REPAIR_DATE. If your
   code swaps the teams of 2018, remove that step and download the files again.
