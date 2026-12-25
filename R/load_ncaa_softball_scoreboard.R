@@ -1,6 +1,11 @@
 #' Load NCAA Scoreboard
 #'
-#' @description Supports 2016-2023 for all divisions
+#' @description Supports 2012-2024 for D1 and 2016-2024 for D2 and D3.
+#'
+#'   The files were repaired on December 25, 2026: team names, team ids and
+#'   missing home scores were filled in. Download files from before that date
+#'   again. The home team is still unknown (`NA`) in some games, mostly D2 and D3
+#'   games of 2018 and 2019; there the away columns can hold the home team.
 #' @param season YYYY format, pass season or vector of seasons
 #' @param division "D1", "D2", or "D3"
 #'

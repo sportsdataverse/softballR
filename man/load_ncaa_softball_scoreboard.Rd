@@ -15,7 +15,12 @@ load_ncaa_softball_scoreboard(season, division = "D1")
 dataframe of all games from NCAA website from selected season
 }
 \description{
-Supports 2016-2023 for all divisions
+Supports 2012-2024 for D1 and 2016-2024 for D2 and D3.
+
+The files were repaired on December 25, 2026: team names, team ids and
+missing home scores were filled in. Download files from before that date
+again. The home team is still unknown (\code{NA}) in some games, mostly D2 and D3
+games of 2018 and 2019; there the away columns can hold the home team.
 }
 \examples{
 try(load_ncaa_softball_scoreboard(2022:2024))
