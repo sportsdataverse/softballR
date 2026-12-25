@@ -26,7 +26,7 @@
   on or before that date, download them again. The help page says which seasons
   still have the fault.
 * `load_ncaa_softball_scoreboard()`: in the published files of 2018, home and away
-  were swapped in most games. 21,023 games were put right on December 25, 2026. If
+  were swapped in most games. 21,023 games were corrected on December 25, 2026. If
   your code swaps the teams of 2018, remove that step and download the files again.
 * `load_ncaa_softball_scoreboard()` now loads 2025, for all three divisions. A
   season without a published file gives an error that names the valid seasons.
