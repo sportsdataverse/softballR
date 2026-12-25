@@ -12,15 +12,20 @@
 #'   * In about 430 more games the home team shown may belong to the next game on
 #'     the page.
 #'   * In both cases the away team's name, id and logo can be the home team's. The
-#'     runs are right for the away and home sides, so the runs next to such a name
-#'     are the opponent's.
+#'     name moved but the runs did not, so the runs next to such a name are the
+#'     opponent's.
 #'   * 14 games show the same team as both away and home.
 #'   * The home score is missing in 141 games, 84 of them D2 games of 2024.
-#'   * In about 600 doubleheaders of 2012 to 2018, most of them D1 games of 2012
-#'     to 2015, four rows are listed for two games: every away score with every
-#'     home score. About half of those rows are not real results.
-#'   * Some games are listed twice, under two ids, at least 17 of them in 2021 to
-#'     2023.
+#'   * Many doubleheaders of 2012 to 2018 have wrong scores, most of them D1 games
+#'     of 2012 to 2015. About 600 list four rows for two games: every away score
+#'     with every home score, so two rows are a score that never happened or a
+#'     repeat. At least 280 more list two rows with the home scores swapped, so
+#'     neither result is real. The score next to a `game_id` can belong to another
+#'     row. For 2013 to 2018, the runs in the hitting box scores
+#'     ([load_ncaa_softball_playerbox()]), added up by team and `game_id`, are
+#'     the ones to trust.
+#'   * Some games are listed twice, under two ids: at least 17 in 2021 to 2023,
+#'     and more in 2012 to 2018.
 #'
 #'   Teams from outside the NCAA have no id or logo on the page, so theirs are
 #'   `NA`. Keep that in mind when you join on a team id.
