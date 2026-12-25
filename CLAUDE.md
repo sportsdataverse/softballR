@@ -16,10 +16,10 @@ devtools::document()   # regenerate NAMESPACE + man/ (roxygen2 8.1.0)
 devtools::test()       # set SOFTBALLR_LOAD_TESTS=1 to also run the live load_* test
 devtools::load_all()   # load package for interactive testing
 devtools::check()      # R CMD check
-devtools::install_github("tmking2002/softballR")   # install (README install path)
+devtools::install_github("sportsdataverse/softballR")   # install (README install path)
 ```
 
-Install for users: `devtools::install_github("tmking2002/softballR")`. Not on
+Install for users: `devtools::install_github("sportsdataverse/softballR")`. Not on
 CRAN.
 
 ## Architecture

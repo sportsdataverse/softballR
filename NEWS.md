@@ -13,6 +13,12 @@
   Files downloaded before that date do not match, so download them again and
   drop any code that swaps the halves or sorts "bottom" first. The help page
   lists the faults that remain.
+* `ncaa_softball_scoreboard()` and `ncaa_softball_season_scoreboard()` name every
+  team. A team from outside the NCAA has no logo on the page; its name used to be
+  dropped, which moved the home team into the away columns and could put a team
+  from the next game in the home columns. Its id and logo are `NA`. Games of about
+  13 innings or more keep their home score, and names read "Texas A&M", not
+  "Texas A&amp;M". Both functions now cover 2025.
 * The loaders that read the softballR-data repository now all use its current
   address, `sportsdataverse/softballR-data`.
 

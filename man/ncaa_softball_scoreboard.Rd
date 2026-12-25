@@ -15,7 +15,8 @@ ncaa_softball_scoreboard(date, division = "D1")
 data frame of date, team names and their scores
 }
 \description{
-Supports 2017-2024 for D1 and only 2023 for D2 and D3
+Supports 2016-2025. Every team is named, including teams from
+outside the NCAA. Those have no id or logo on the page, so theirs are \code{NA}.
 }
 \examples{
 date = "2022-03-05"
