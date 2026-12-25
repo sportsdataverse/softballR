@@ -31,9 +31,10 @@ Scores were repaired on December 25, 2026. If you downloaded these files
 before that date, download them again. 587 more games now end on the
 scoreboard's score, and 17 games that were filed under two ids keep one. The
 runs of 191 games are \code{NA}, because the page gave no usable score for them.
+Except for those 17, the counts here and below cover all three divisions'
+files, and a game between two divisions is in both files and counts twice.
 
-Known faults that remain in those files. The counts cover all three
-divisions; a game between two divisions is in both files and counts twice.
+Known faults that remain in those files:
 \itemize{
 \item Substitutions, and entries with only a steal, a run or an advance, are
 mostly missing, so runs and bases do not add up play by play.
