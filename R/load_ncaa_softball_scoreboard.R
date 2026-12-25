@@ -16,16 +16,20 @@
 #'     opponent's.
 #'   * 14 games show the same team as both away and home.
 #'   * The home score is missing in 141 games, 84 of them D2 games of 2024.
-#'   * About 410 doubleheaders of 2012 to 2018, most of them D1 games of 2012 and
-#'     2013, list four rows for two games: every away score with every home
-#'     score, or each result twice. So two rows are a score that never happened
-#'     or a repeat, and the score next to a `game_id` can belong to another row.
-#'     About 35 more of 2013 to 2018 list two rows, but disagree with a box
-#'     score. (Almost 600 others were repaired in December 2026.) For 2013 to
-#'     2018, trust the runs in the hitting box scores
+#'   * Many doubleheaders of 2012 to 2018 still have rows or scores that are
+#'     wrong. (Almost 600 others were repaired in December 2026.)
+#'     - About 410, most of them D1 games of 2012 and 2013, list four rows for
+#'       two games: every away score with every home score, or each result twice.
+#'     - About 190 days of 2013 to 2018 list three rows. Most are two games and
+#'       a score that never happened; a few are three real games.
+#'     - About 35 more of 2013 to 2018 list two rows that disagree with a box
+#'       score.
+#'
+#'     The score next to a `game_id` can belong to another row. For 2013 to 2018,
+#'     trust the runs in the hitting box scores
 #'     ([load_ncaa_softball_playerbox()]), added up by team and `game_id`; not
-#'     every game has one. The box scores of 2012 are incomplete, so its
-#'     doubleheaders with two rows can't be checked either.
+#'     every game has one. The box scores of 2012 are incomplete, so its days
+#'     with two or three rows can't be checked.
 #'   * In 2018 the home and away teams look swapped in all three divisions: the
 #'     team shown as home won 43 to 45% of the games, against 53 to 60% in every
 #'     other season. Each team still has its own runs.
