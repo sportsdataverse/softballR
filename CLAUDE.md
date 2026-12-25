@@ -58,9 +58,8 @@ checks in `R/load_*.R` before assuming a year is available.
   `Imports`).
 - Network reads go through `httr::RETRY` (scrapers) or `url()` + `readRDS()`
   (loaders); loaders wrap reads in `try(..., silent = TRUE)`.
-- `load_*` data-repo URLs are split between two GitHub orgs — older paths point
-  at `tmking2002/softballR-data`, newer ones at `sportsdataverse/softballR-data`.
-  Both resolve to the same data; keep new loaders pointed at the SDV org.
+- `load_*` functions read `sportsdataverse/softballR-data`; the old
+  `tmking2002` address only redirects there. Keep new loaders on the SDV org.
 - Never add AI co-author trailers to commits or PRs.
 
 ## Gotchas
