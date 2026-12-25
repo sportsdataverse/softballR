@@ -14,7 +14,7 @@ load_naia_softball_pbp <- function(season){
 
   if(season != 2023) stop("Invalid Season")
 
-  url <- glue::glue("https://github.com/tmking2002/softballR-data/blob/main/data/naia_pbp_{season}.RDS?raw=true")
+  url <- glue::glue("https://github.com/sportsdataverse/softballR-data/blob/main/data/naia_pbp_{season}.RDS?raw=true")
 
   con <- url(url)
 

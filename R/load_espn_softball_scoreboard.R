@@ -12,8 +12,8 @@ load_espn_softball_scoreboard <- function(seasons){
 
   if(!is.numeric(seasons)) return("Invalid Input")
 
-  curr_url <- "https://github.com/tmking2002/softballR-data/blob/main/data/espn_scoreboard_2023.RDS?raw=true"
-  past_url <- "https://github.com/tmking2002/softballR-data/blob/main/data/espn_scoreboard_2015_2022.RDS?raw=true"
+  curr_url <- "https://github.com/sportsdataverse/softballR-data/blob/main/data/espn_scoreboard_2023.RDS?raw=true"
+  past_url <- "https://github.com/sportsdataverse/softballR-data/blob/main/data/espn_scoreboard_2015_2022.RDS?raw=true"
 
   curr_con <- url(curr_url)
   past_con <- url(past_url)

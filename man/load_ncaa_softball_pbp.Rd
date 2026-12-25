@@ -20,21 +20,21 @@ softballR-data release holds 2021 to 2023 (D1, D2 and D3); any season up to the
 current calendar year is accepted and a season that has not been published
 yet returns a \code{try-error} from the download.
 
-Known faults in the published 2021 to 2023 files:
+The 2021 to 2023 files were corrected on December 24, 2026. The away team
+now bats in the "top" half, in \code{top_bottom} and in \code{play_id}; the halves
+were reversed before. Rows run inning by inning with the top half first, and
+10,361 repeated rows are gone from the 2021 D1 file. Files downloaded
+before that date do not match: download them again.
+
+Known faults that remain in those files:
 \itemize{
-\item \code{top_bottom} is the wrong way round: plays marked "bottom" are the away
-team's, played in the top of the inning. The half inside \code{play_id} is
-wrong the same way.
 \item Substitutions, and entries with only a steal, a run or an advance, are
 mostly missing, so runs and bases do not add up play by play.
 \item \code{play_id} counts only the rows kept. The same id from
-\code{\link[=ncaa_softball_pbp]{ncaa_softball_pbp()}} is a different play: do not join on it.
-\item 10,361 rows of the 2021 D1 file are repeated. \code{dplyr::distinct()} drops
-them.
-\item About half the games of the 2023 D2 file have their innings out of order.
-Within a game, sort by \code{inning}, then \code{top_bottom} ("bottom" first,
-because of the first fault), then the last number of \code{play_id}
-as a number.
+\code{\link[=ncaa_softball_pbp]{ncaa_softball_pbp()}} can be a different play: do not join on it.
+\item The row number in \code{play_id} starts at 2 in 85,982 half-innings, where a
+header line of the page took number 1. The gap is not a missing play.
+\item The last score differs from the scoreboard in 1,569 games.
 }
 }
 \examples{

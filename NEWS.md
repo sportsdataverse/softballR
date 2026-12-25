@@ -6,8 +6,15 @@
   now "top", in `top_bottom` and in `play_id`. Substitutions are now included.
   The row number in `play_id` counts the added entries, so the same id
   can be a different play in the published 2021 to 2023 files: do not join on it.
-* `load_ncaa_softball_pbp()` documents the known faults of the published 2021 to
-  2023 files.
+* `load_ncaa_softball_pbp()`: the published 2021 to 2023 files were corrected on
+  December 24, 2026. The halves were reversed; the away team now bats in the
+  "top" half, in `top_bottom` and in `play_id`. Rows run inning by inning with
+  the top half first, and 10,361 repeated rows are gone from the 2021 D1 file.
+  Files downloaded before that date do not match, so download them again and
+  drop any code that swaps the halves or sorts "bottom" first. The help page
+  lists the faults that remain.
+* The `load_*` functions read from `sportsdataverse/softballR-data`, where the
+  data repository now lives, instead of its old address.
 
 * `load_ncaa_softball_groups()`, `load_ncaa_softball_group_seasons()`,
   `load_ncaa_softball_group_aliases()` and

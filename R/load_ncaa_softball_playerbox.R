@@ -35,7 +35,7 @@ load_ncaa_softball_playerbox <- function(season = 2024, category, division = "D1
     for(i in season){
       if(division == "d3" & category == "Hitting" & i == 2021) {url <- c(url, "https://github.com/sportsdataverse/softballR-data/blob/main/data/D3_hitting_box_scores_2021.RDS?raw=true"); next}
 
-      url <- c(url, glue::glue("https://github.com/tmking2002/softballR-data/blob/main/data/{division}_hitting_box_scores_{i}.RDS?raw=true"))
+      url <- c(url, glue::glue("https://github.com/sportsdataverse/softballR-data/blob/main/data/{division}_hitting_box_scores_{i}.RDS?raw=true"))
     }
 
   } else if(category == "Pitching"){
@@ -43,12 +43,12 @@ load_ncaa_softball_playerbox <- function(season = 2024, category, division = "D1
     for(i in season){
       if(division == "d3" & category == "Pitching" & i %in% 2016:2020) {url <- c(url, glue::glue("https://github.com/sportsdataverse/softballR-data/blob/main/data/D3_pitching_box_scores_{i}.RDS?raw=true")); next}
       
-      url <- c(url, glue::glue("https://github.com/tmking2002/softballR-data/blob/main/data/{division}_pitching_box_scores_{i}.RDS?raw=true"))
+      url <- c(url, glue::glue("https://github.com/sportsdataverse/softballR-data/blob/main/data/{division}_pitching_box_scores_{i}.RDS?raw=true"))
     }
 
   } else if(category == "Fielding"){
 
-    url <- glue::glue("https://github.com/tmking2002/softballR-data/blob/main/data/d1_fielding_box_scores_2023.RDS?raw=true")
+    url <- glue::glue("https://github.com/sportsdataverse/softballR-data/blob/main/data/d1_fielding_box_scores_2023.RDS?raw=true")
 
   }
 

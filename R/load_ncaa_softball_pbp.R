@@ -5,20 +5,20 @@
 #'   current calendar year is accepted and a season that has not been published
 #'   yet returns a `try-error` from the download.
 #'
-#'   Known faults in the published 2021 to 2023 files:
-#'   * `top_bottom` is the wrong way round: plays marked "bottom" are the away
-#'     team's, played in the top of the inning. The half inside `play_id` is
-#'     wrong the same way.
+#'   The 2021 to 2023 files were corrected on December 24, 2026. The away team
+#'   now bats in the "top" half, in `top_bottom` and in `play_id`; the halves
+#'   were reversed before. Rows run inning by inning with the top half first, and
+#'   10,361 repeated rows are gone from the 2021 D1 file. Files downloaded
+#'   before that date do not match: download them again.
+#'
+#'   Known faults that remain in those files:
 #'   * Substitutions, and entries with only a steal, a run or an advance, are
 #'     mostly missing, so runs and bases do not add up play by play.
 #'   * `play_id` counts only the rows kept. The same id from
-#'     [ncaa_softball_pbp()] is a different play: do not join on it.
-#'   * 10,361 rows of the 2021 D1 file are repeated. `dplyr::distinct()` drops
-#'     them.
-#'   * About half the games of the 2023 D2 file have their innings out of order.
-#'     Within a game, sort by `inning`, then `top_bottom` ("bottom" first,
-#'     because of the first fault), then the last number of `play_id`
-#'     as a number.
+#'     [ncaa_softball_pbp()] can be a different play: do not join on it.
+#'   * The row number in `play_id` starts at 2 in 85,982 half-innings, where a
+#'     header line of the page took number 1. The gap is not a missing play.
+#'   * The last score differs from the scoreboard in 1,569 games.
 #' @param season YYYY
 #' @param division D1, D2, or D3
 #'
@@ -38,7 +38,7 @@ load_ncaa_softball_pbp <- function(season, division = "D1"){
 
   division_id <- stringr::str_replace(division, "D", "d")
 
-  url <- glue::glue("https://github.com/tmking2002/softballR-data/blob/main/data/{division_id}_ncaa_pbp_{season}.RDS?raw=true")
+  url <- glue::glue("https://github.com/sportsdataverse/softballR-data/blob/main/data/{division_id}_ncaa_pbp_{season}.RDS?raw=true")
 
   con <- url(url)
 
