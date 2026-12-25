@@ -15,7 +15,7 @@ load_ncaa_softball_scoreboard(season, division = "D1")
 dataframe of all games from NCAA website from selected season
 }
 \description{
-Supports 2012-2024 for D1 and 2016-2024 for D2 and D3.
+Supports 2012-2025 for D1 and 2016-2025 for D2 and D3.
 
 The files were repaired on December 25, 2026: wrong team names and ids were
 corrected, and most missing home scores were filled in. If you downloaded
@@ -23,15 +23,15 @@ them before that date, download them again.
 
 Known faults that remain:
 \itemize{
-\item The home team is unknown (\code{NA}) in 1,244 games, mostly D2 and D3 games of
-2018 and 2019 and, in D1, games of 2012 to 2015.
-\item In about 400 more games the home team shown may belong to the next game on
+\item The home team is unknown (\code{NA}) in 1,473 games, mostly D2 and D3 games of
+2018, 2019 and 2025 and, in D1, games of 2012 to 2015.
+\item In about 430 more games the home team shown may belong to the next game on
 the page.
 \item In both cases the away team's name, id and logo can be the home team's. The
 runs are right for the away and home sides, so the runs next to such a name
 are the opponent's.
 \item 14 games show the same team as both away and home.
-\item The home score is missing in 96 games, 84 of them D2 games of 2024.
+\item The home score is missing in 141 games, 84 of them D2 games of 2024.
 \item At least 17 games of 2021 to 2023 are listed twice, under two ids.
 }
 
@@ -39,5 +39,5 @@ Teams from outside the NCAA have no id or logo on the page, so theirs are
 \code{NA}. Keep that in mind when you join on a team id.
 }
 \examples{
-try(load_ncaa_softball_scoreboard(2022:2024))
+try(load_ncaa_softball_scoreboard(2023:2025))
 }

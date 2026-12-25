@@ -19,6 +19,8 @@
   score, 191 games without a usable score have `NA` runs, and 17 games filed under
   two ids keep one. In the scoreboards, wrong team names and ids are corrected and
   most missing home scores are filled in. The help pages list what is still wrong.
+* `load_ncaa_softball_scoreboard()` now loads 2025, for all three divisions. A
+  season without a published file gives an error that names the valid seasons.
 * `ncaa_softball_scoreboard()` and `ncaa_softball_season_scoreboard()` name every
   team. A team from outside the NCAA has no logo on the page; its name used to be
   dropped, which moved the home team into the away columns and could put a team

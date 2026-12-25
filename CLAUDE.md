@@ -45,7 +45,7 @@ CRAN.
 - **Helpers** — `get_cur_season`, `espn_json`.
 
 Coverage is uneven and encoded in each loader's season guards (e.g. NCAA
-scoreboard 2012–2024 D1 / 2016+ other divisions; `load_ncaa_softball_pbp`
+scoreboard 2012–2025 D1 / 2016+ other divisions; `load_ncaa_softball_pbp`
 2021 to the current year, published through 2023; NAIA loaders 2023 only; rosters 2021–2023). Read the `if (season …)`
 checks in `R/load_*.R` before assuming a year is available.
 

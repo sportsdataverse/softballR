@@ -1,21 +1,21 @@
 #' Load NCAA Scoreboard
 #'
-#' @description Supports 2012-2024 for D1 and 2016-2024 for D2 and D3.
+#' @description Supports 2012-2025 for D1 and 2016-2025 for D2 and D3.
 #'
 #'   The files were repaired on December 25, 2026: wrong team names and ids were
 #'   corrected, and most missing home scores were filled in. If you downloaded
 #'   them before that date, download them again.
 #'
 #'   Known faults that remain:
-#'   * The home team is unknown (`NA`) in 1,244 games, mostly D2 and D3 games of
-#'     2018 and 2019 and, in D1, games of 2012 to 2015.
-#'   * In about 400 more games the home team shown may belong to the next game on
+#'   * The home team is unknown (`NA`) in 1,473 games, mostly D2 and D3 games of
+#'     2018, 2019 and 2025 and, in D1, games of 2012 to 2015.
+#'   * In about 430 more games the home team shown may belong to the next game on
 #'     the page.
 #'   * In both cases the away team's name, id and logo can be the home team's. The
 #'     runs are right for the away and home sides, so the runs next to such a name
 #'     are the opponent's.
 #'   * 14 games show the same team as both away and home.
-#'   * The home score is missing in 96 games, 84 of them D2 games of 2024.
+#'   * The home score is missing in 141 games, 84 of them D2 games of 2024.
 #'   * At least 17 games of 2021 to 2023 are listed twice, under two ids.
 #'
 #'   Teams from outside the NCAA have no id or logo on the page, so theirs are
@@ -27,15 +27,15 @@
 #' @importFrom glue glue
 #' @export
 #'
-#' @examples try(load_ncaa_softball_scoreboard(2022:2024))
+#' @examples try(load_ncaa_softball_scoreboard(2023:2025))
 load_ncaa_softball_scoreboard <- function(season, division = "D1"){
 
   if(!is.numeric(season)) return("Invalid Input")
 
   if(!(division %in% c("D1", "D2", "D3"))) stop("Invalid Division")
 
-  if(min(season) < 2012 | max(season) > 2024) stop("Invalid Season")
-  if(min(season) < 2016 & division != "D1") stop("Invalid Season")
+  # The ceiling is the last season published in softballR-data, for all three divisions
+  .check_softball_season(season, floor = if(division == "D1") 2012 else 2016, ceiling = 2025)
 
   if(length(season) == 1){
 
